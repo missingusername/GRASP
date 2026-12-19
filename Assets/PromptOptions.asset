@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 769224d375a8dd741bc25d655dc3d371, type: 3}
+  m_Name: PromptOptions
+  m_EditorClassIdentifier: Assembly-CSharp::PromptPresetDatabase
+  categories:
+  - categoryName: Time
+    promptPrefix: 
+    options:
+    - optionLabel: Day
+      promptValue: 
+    - optionLabel: Night
+      promptValue: 
+    defaultIndex: 0
+  - categoryName: 'Location:'
+    promptPrefix: 
+    options:
+    - optionLabel: Inside
+      promptValue: 
+    - optionLabel: Outside
+      promptValue: 
+    defaultIndex: 0
+  - categoryName: 'Artstyle:'
+    promptPrefix: 
+    options:
+    - optionLabel: Photorealistic
+      promptValue: 
+    - optionLabel: Cartoony
+      promptValue: 
+    - optionLabel: 3D
+      promptValue: 
+    - optionLabel: Painting
+      promptValue: Oil Painting
+    defaultIndex: 0
+  depthStrength:
+    enableDepthDropdown: 1
+    categoryName: 'Geometry Strength:'
+    options:
+    - optionLabel: Medium (60%)
+      strengthValue: 0.6
+    - optionLabel: High (70%)
+      strengthValue: 0.7
+    - optionLabel: Very High (80%)
+      strengthValue: 0.9
+    defaultIndex: 1

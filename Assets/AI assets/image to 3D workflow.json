@@ -1,0 +1,333 @@
+{
+  "1": {
+    "inputs": {
+      "ckpt_name": "hunyuan_3d_v2.1.safetensors"
+    },
+    "class_type": "ImageOnlyCheckpointLoader",
+    "_meta": {
+      "title": "Load Checkpoint Image Only (img2vid model)"
+    }
+  },
+  "2": {
+    "inputs": {
+      "image": "Furniture_20260809_003929_1.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "3": {
+    "inputs": {
+      "shift": 1,
+      "model": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "ModelSamplingAuraFlow"
+    }
+  },
+  "4": {
+    "inputs": {
+      "resolution": 2048,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentHunyuan3Dv2",
+    "_meta": {
+      "title": "EmptyLatentHunyuan3Dv2"
+    }
+  },
+  "6": {
+    "inputs": {
+      "clip_vision_output": [
+        "13",
+        0
+      ]
+    },
+    "class_type": "Hunyuan3Dv2Conditioning",
+    "_meta": {
+      "title": "Hunyuan3Dv2Conditioning"
+    }
+  },
+  "7": {
+    "inputs": {
+      "seed": 1,
+      "steps": 20,
+      "cfg": 5,
+      "sampler_name": "euler",
+      "scheduler": "normal",
+      "denoise": 1,
+      "model": [
+        "3",
+        0
+      ],
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "6",
+        1
+      ],
+      "latent_image": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "8": {
+    "inputs": {
+      "num_chunks": 8000,
+      "octree_resolution": 256,
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    },
+    "class_type": "VAEDecodeHunyuan3D",
+    "_meta": {
+      "title": "VAEDecodeHunyuan3D"
+    }
+  },
+  "9": {
+    "inputs": {
+      "algorithm": "surface net",
+      "threshold": 0.6,
+      "voxel": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "VoxelToMesh",
+    "_meta": {
+      "title": "Voxel to Mesh"
+    }
+  },
+  "13": {
+    "inputs": {
+      "crop": "center",
+      "clip_vision": [
+        "1",
+        1
+      ],
+      "image": [
+        "41",
+        0
+      ]
+    },
+    "class_type": "CLIPVisionEncode",
+    "_meta": {
+      "title": "CLIP Vision Encode"
+    }
+  },
+  "19": {
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "resize_source": false,
+      "destination": [
+        "2",
+        0
+      ],
+      "source": [
+        "21",
+        0
+      ],
+      "mask": [
+        "2",
+        1
+      ]
+    },
+    "class_type": "ImageCompositeMasked",
+    "_meta": {
+      "title": "Image Composite Masked"
+    }
+  },
+  "21": {
+    "inputs": {
+      "mask": "painter-21-1786276417126.png [input]",
+      "width": 512,
+      "height": 512,
+      "bg_color": "#ffffff"
+    },
+    "class_type": "Painter",
+    "_meta": {
+      "title": "Painter"
+    }
+  },
+  "26": {
+    "inputs": {
+      "mesh": [
+        "9",
+        0
+      ]
+    },
+    "class_type": "MESHToTrimesh",
+    "_meta": {
+      "title": "MESH to Trimesh"
+    }
+  },
+  "34": {
+    "inputs": {
+      "left": 0,
+      "right": 0,
+      "top": 0,
+      "bottom": 0,
+      "extra_padding": 0,
+      "pad_mode": "color",
+      "color": [
+        "37",
+        0
+      ],
+      "image": [
+        "19",
+        0
+      ],
+      "target_width": [
+        "35",
+        0
+      ],
+      "target_height": [
+        "35",
+        0
+      ]
+    },
+    "class_type": "ImagePadKJ",
+    "_meta": {
+      "title": "ImagePad KJ"
+    }
+  },
+  "35": {
+    "inputs": {
+      "value": 518
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Int"
+    }
+  },
+  "36": {
+    "inputs": {
+      "color": "#ffffff"
+    },
+    "class_type": "ColorToRGBInt",
+    "_meta": {
+      "title": "Color Picker"
+    }
+  },
+  "37": {
+    "inputs": {
+      "f_string": "{a}",
+      "values.a": [
+        "36",
+        0
+      ]
+    },
+    "class_type": "StringFormat",
+    "_meta": {
+      "title": "Format Text"
+    }
+  },
+  "38": {
+    "inputs": {
+      "trimesh": [
+        "50",
+        0
+      ]
+    },
+    "class_type": "TrimeshToMESH",
+    "_meta": {
+      "title": "Trimesh to MESH"
+    }
+  },
+  "40": {
+    "inputs": {
+      "remove_small_components": "true",
+      "join_components": "true",
+      "fill_holes": "true",
+      "max_hole_edges": 0,
+      "refine_holes": "true",
+      "clean_mesh": "false",
+      "clean_iterations": 10,
+      "inner_loops": 3,
+      "report_panel": "true",
+      "input_mesh": [
+        "26",
+        0
+      ]
+    },
+    "class_type": "GeomPackMeshFix",
+    "_meta": {
+      "title": "MeshFix"
+    }
+  },
+  "41": {
+    "inputs": {
+      "images": [
+        "34",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "45": {
+    "inputs": {
+      "backend": "blender_voxel",
+      "backend.voxel_size": 0.01,
+      "report_panel": "false",
+      "trimesh": [
+        "40",
+        0
+      ]
+    },
+    "class_type": "GeomPackRemeshBlender",
+    "_meta": {
+      "title": "Remesh Blender"
+    }
+  },
+  "48": {
+    "inputs": {
+      "filename_prefix": "3d/ComfyUI",
+      "image": "",
+      "mesh": [
+        "38",
+        0
+      ]
+    },
+    "class_type": "SaveGLB",
+    "_meta": {
+      "title": "Save 3D Model"
+    }
+  },
+  "50": {
+    "inputs": {
+      "backend": "blender_sharp",
+      "backend.octree_depth": 8,
+      "backend.scale": 0.35,
+      "backend.sharpness": 1,
+      "report_panel": "true",
+      "trimesh": [
+        "45",
+        0
+      ]
+    },
+    "class_type": "GeomPackRemeshBlender",
+    "_meta": {
+      "title": "Remesh Blender"
+    }
+  }
+}

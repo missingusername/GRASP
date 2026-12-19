@@ -1,0 +1,548 @@
+{
+  "1": {
+    "inputs": {
+      "image": "render_output (5).png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "29": {
+    "inputs": {
+      "image": "depth_output (6).png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  },
+  "30": {
+    "inputs": {
+      "name": "Z-Image-Turbo-Fun-Controlnet-Union-2.1-lite-2602-8steps.safetensors"
+    },
+    "class_type": "ModelPatchLoader",
+    "_meta": {
+      "title": "ModelPatchLoader"
+    }
+  },
+  "31": {
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "32": {
+    "inputs": {
+      "unet_name": "z_image_turbo_bf16.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "33": {
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "35": {
+    "inputs": {
+      "shift": 2,
+      "model": [
+        "38",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "ModelSamplingAuraFlow"
+    }
+  },
+  "37": {
+    "inputs": {
+      "conditioning": [
+        "101",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "ConditioningZeroOut"
+    }
+  },
+  "38": {
+    "inputs": {
+      "strength": [
+        "44",
+        0
+      ],
+      "model": [
+        "32",
+        0
+      ],
+      "model_patch": [
+        "30",
+        0
+      ],
+      "vae": [
+        "33",
+        0
+      ],
+      "image": [
+        "103",
+        0
+      ]
+    },
+    "class_type": "QwenImageDiffsynthControlnet",
+    "_meta": {
+      "title": "QwenImageDiffsynthControlnet"
+    }
+  },
+  "39": {
+    "inputs": {
+      "width": [
+        "41",
+        0
+      ],
+      "height": [
+        "41",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptySD3LatentImage",
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "41": {
+    "inputs": {
+      "image": [
+        "103",
+        0
+      ]
+    },
+    "class_type": "GetImageSize",
+    "_meta": {
+      "title": "Get Image Size"
+    }
+  },
+  "42": {
+    "inputs": {
+      "model": [
+        "102",
+        0
+      ],
+      "clip": [
+        "31",
+        0
+      ],
+      "vae": [
+        "33",
+        0
+      ],
+      "positive": [
+        "101",
+        0
+      ],
+      "negative": [
+        "37",
+        0
+      ]
+    },
+    "class_type": "ToBasicPipe",
+    "_meta": {
+      "title": "ToBasicPipe"
+    }
+  },
+  "44": {
+    "inputs": {
+      "value": 0.4
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Float"
+    }
+  },
+  "63": {
+    "inputs": {
+      "mask_color": "#00ff03",
+      "strength": [
+        "69",
+        0
+      ],
+      "set_cond_area": "default",
+      "prompt": "victorian era wooden walls, engraved, dark academia,",
+      "dilation": [
+        "89",
+        0
+      ],
+      "clip": [
+        "31",
+        0
+      ],
+      "color_mask": [
+        "106",
+        0
+      ]
+    },
+    "class_type": "RegionalConditioningColorMask //Inspire",
+    "_meta": {
+      "title": "green"
+    }
+  },
+  "66": {
+    "inputs": {
+      "mask_color": "#ff44bb",
+      "strength": [
+        "69",
+        0
+      ],
+      "set_cond_area": "default",
+      "prompt": "window showing sunny weather outside.",
+      "dilation": [
+        "89",
+        0
+      ],
+      "clip": [
+        "31",
+        0
+      ],
+      "color_mask": [
+        "106",
+        0
+      ]
+    },
+    "class_type": "RegionalConditioningColorMask //Inspire",
+    "_meta": {
+      "title": "pink"
+    }
+  },
+  "67": {
+    "inputs": {
+      "mask_color": "#ff0000",
+      "strength": [
+        "69",
+        0
+      ],
+      "set_cond_area": "default",
+      "prompt": "white ceramic tile floor.",
+      "dilation": [
+        "89",
+        0
+      ],
+      "clip": [
+        "31",
+        0
+      ],
+      "color_mask": [
+        "106",
+        0
+      ]
+    },
+    "class_type": "RegionalConditioningColorMask //Inspire",
+    "_meta": {
+      "title": "red"
+    }
+  },
+  "69": {
+    "inputs": {
+      "value": 1
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "prompt strength"
+    }
+  },
+  "75": {
+    "inputs": {
+      "images": [
+        "77",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image"
+    }
+  },
+  "77": {
+    "inputs": {
+      "samples": [
+        "78",
+        1
+      ],
+      "vae": [
+        "78",
+        2
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "78": {
+    "inputs": {
+      "seed": 2,
+      "steps": 8,
+      "cfg": 1.5,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1,
+      "basic_pipe": [
+        "42",
+        0
+      ],
+      "latent_image": [
+        "39",
+        0
+      ]
+    },
+    "class_type": "ImpactKSamplerBasicPipe",
+    "_meta": {
+      "title": "KSampler (pipe)"
+    }
+  },
+  "89": {
+    "inputs": {
+      "value": 0
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "dilation"
+    }
+  },
+  "91": {
+    "inputs": {
+      "text": "sinister, dark, cinematic, moody, somber, sad, depressed, rainy, victorian era dining room, ",
+      "clip": [
+        "31",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "93": {
+    "inputs": {
+      "conditioning_1": [
+        "91",
+        0
+      ],
+      "conditioning_2": [
+        "101",
+        0
+      ]
+    },
+    "class_type": "ConditioningCombine",
+    "_meta": {
+      "title": "Conditioning (Combine)"
+    }
+  },
+  "95": {
+    "inputs": {
+      "mask_color": "#ff2800",
+      "strength": [
+        "69",
+        0
+      ],
+      "set_cond_area": "default",
+      "prompt": "victorian era wooden walls, engraved, dark academia, worn, dirty, broken",
+      "dilation": [
+        "89",
+        0
+      ],
+      "clip": [
+        "31",
+        0
+      ],
+      "color_mask": [
+        "106",
+        0
+      ]
+    },
+    "class_type": "RegionalConditioningColorMask //Inspire",
+    "_meta": {
+      "title": "orange"
+    }
+  },
+  "96": {
+    "inputs": {
+      "mask_color": "#1305bb",
+      "strength": [
+        "69",
+        0
+      ],
+      "set_cond_area": "default",
+      "prompt": "ornate wooden table, gold accents, victorian era furniture.",
+      "dilation": [
+        "89",
+        0
+      ],
+      "clip": [
+        "31",
+        0
+      ],
+      "color_mask": [
+        "106",
+        0
+      ]
+    },
+    "class_type": "RegionalConditioningColorMask //Inspire",
+    "_meta": {
+      "title": "blue"
+    }
+  },
+  "97": {
+    "inputs": {
+      "mask_color": "#7405bd",
+      "strength": [
+        "69",
+        0
+      ],
+      "set_cond_area": "default",
+      "prompt": "chair made of wood, victorian era,",
+      "dilation": [
+        "89",
+        0
+      ],
+      "clip": [
+        "31",
+        0
+      ],
+      "color_mask": [
+        "106",
+        0
+      ]
+    },
+    "class_type": "RegionalConditioningColorMask //Inspire",
+    "_meta": {
+      "title": "purple"
+    }
+  },
+  "101": {
+    "inputs": {
+      "conditioning1": [
+        "63",
+        0
+      ],
+      "conditioning2": [
+        "95",
+        0
+      ],
+      "conditioning3": [
+        "67",
+        0
+      ],
+      "conditioning4": [
+        "66",
+        0
+      ],
+      "conditioning5": [
+        "97",
+        0
+      ],
+      "conditioning6": [
+        "96",
+        0
+      ],
+      "conditioning7": [
+        "91",
+        0
+      ]
+    },
+    "class_type": "ImpactCombineConditionings",
+    "_meta": {
+      "title": "Combine Conditionings"
+    }
+  },
+  "102": {
+    "inputs": {
+      "strength": 1,
+      "model": [
+        "35",
+        0
+      ]
+    },
+    "class_type": "CFGNorm",
+    "_meta": {
+      "title": "CFGNorm"
+    }
+  },
+  "103": {
+    "inputs": {
+      "upscale_method": "nearest-exact",
+      "width": [
+        "107",
+        0
+      ],
+      "height": [
+        "107",
+        0
+      ],
+      "crop": "disabled",
+      "image": [
+        "29",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "Upscale Image"
+    }
+  },
+  "106": {
+    "inputs": {
+      "upscale_method": "nearest-exact",
+      "width": [
+        "107",
+        0
+      ],
+      "height": [
+        "107",
+        0
+      ],
+      "crop": "disabled",
+      "image": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "Upscale Image"
+    }
+  },
+  "107": {
+    "inputs": {
+      "value": 1024
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "image width"
+    }
+  },
+  "108": {
+    "inputs": {
+      "value": 1024
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "image height"
+    }
+  }
+}
