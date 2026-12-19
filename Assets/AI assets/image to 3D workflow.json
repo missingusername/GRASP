@@ -156,7 +156,7 @@
   },
   "21": {
     "inputs": {
-      "mask": "painter-21-1786276417126.png [input]",
+      "mask": "",
       "width": 512,
       "height": 512,
       "bg_color": "#ffffff"
